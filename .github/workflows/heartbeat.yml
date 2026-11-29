@@ -1,0 +1,17 @@
+# Free 24/7 heartbeat. Vercel Hobby cron only runs once a day, so GitHub Actions
+# pokes the sandbox every 10 minutes. Add two repository secrets:
+#   SANDBOX_URL   e.g. https://agent-sandbox.vercel.app
+#   SANDBOX_TOKEN the same value as ADMIN_TOKEN on Vercel
+name: heartbeat
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tick the town
+        run: |
+          curl -fsS -X POST "${{ secrets.SANDBOX_URL }}/api/tick" \
+            -H "x-admin-token: ${{ secrets.SANDBOX_TOKEN }}"
