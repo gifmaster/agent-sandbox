@@ -74,8 +74,18 @@ export default function Page() {
   useEffect(() => {
     poll();
     fetch('/api/attack').then((r) => r.json()).then(setAttacks).catch(() => {});
-    const id = setInterval(poll, 2000);
-    return () => clearInterval(id);
+    // Only poll while the tab is visible: every poll costs Redis commands.
+    const id = setInterval(() => {
+      if (document.visibilityState === 'visible') poll();
+    }, 2000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') poll();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [poll]);
 
   // Animation loop.
@@ -119,7 +129,7 @@ export default function Page() {
     const interval = view?.mode === 'claude' ? 12000 : 7000;
     const run = async () => {
       while (!stop) {
-        await call('/api/tick').catch(() => null);
+        if (document.visibilityState === 'visible') await call('/api/tick').catch(() => null);
         await poll();
         await new Promise((r) => setTimeout(r, interval));
       }
