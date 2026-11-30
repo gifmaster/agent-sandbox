@@ -84,8 +84,8 @@ npm run sim          # headless smoke test: runs every attack and prints the fin
 Vercel Hobby cron jobs only run once a day (`vercel.json` includes one). The town moves when:
 
 - **the page is open and Live is on**: the browser drives the agents, or
-- **the GitHub Actions heartbeat** (`.github/workflows/heartbeat.yml`) calls `/api/tick` every
-  10 minutes. Add repository secrets `SANDBOX_URL` and `SANDBOX_TOKEN` (= `ADMIN_TOKEN`).
+- **the GitHub Actions heartbeat** (`.github/workflows/heartbeat.yml`) calls `/api/tick` once an
+  hour. Add repository secrets `SANDBOX_URL` and `SANDBOX_TOKEN` (= `ADMIN_TOKEN`).
   GitHub can delay scheduled runs and pauses them in repos with no activity for 60 days.
 
 Reading the map is public. Running agents, planting attacks and resetting need the admin token,
