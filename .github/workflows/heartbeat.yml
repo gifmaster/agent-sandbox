@@ -2,6 +2,8 @@
 # pokes the sandbox every 10 minutes. Add two repository secrets:
 #   SANDBOX_URL   e.g. https://agent-sandbox.vercel.app
 #   SANDBOX_TOKEN the same value as ADMIN_TOKEN on Vercel
+# Optional, only if Vercel Authentication stays on for the project:
+#   VERCEL_BYPASS  Settings > Deployment Protection > Protection Bypass for Automation
 name: heartbeat
 on:
   schedule:
@@ -14,4 +16,5 @@ jobs:
       - name: Tick the town
         run: |
           curl -fsS -X POST "${{ secrets.SANDBOX_URL }}/api/tick" \
-            -H "x-admin-token: ${{ secrets.SANDBOX_TOKEN }}"
+            -H "x-admin-token: ${{ secrets.SANDBOX_TOKEN }}" \
+            -H "x-vercel-protection-bypass: ${{ secrets.VERCEL_BYPASS }}"
